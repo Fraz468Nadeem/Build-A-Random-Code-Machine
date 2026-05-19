@@ -1,0 +1,185 @@
+:root {
+  color-scheme: light;
+  --ink: #18212f;
+  --muted: #5d6a7d;
+  --paper: #fffaf2;
+  --line: rgba(24, 33, 47, 0.14);
+  --teal: #167c80;
+  --coral: #d85f49;
+  --gold: #d69b2d;
+  --shadow: 0 24px 80px rgba(24, 33, 47, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", Arial, sans-serif;
+  color: var(--ink);
+  background:
+    linear-gradient(135deg, rgba(22, 124, 128, 0.24), rgba(216, 95, 73, 0.12)),
+    radial-gradient(circle at top left, rgba(214, 155, 45, 0.28), transparent 32rem),
+    #e8edf0;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+.stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+}
+
+#quote-box {
+  width: min(100%, 42rem);
+  margin-inline: auto;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.quote-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.48);
+}
+
+.quote-kicker {
+  margin: 0;
+  color: var(--teal);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.quote-count {
+  min-width: 2.5rem;
+  padding: 0.25rem 0.45rem;
+  border-radius: 999px;
+  color: #ffffff;
+  background: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.quote-body {
+  padding: clamp(1.4rem, 5vw, 2.5rem);
+}
+
+#text {
+  min-height: 10rem;
+  margin: 0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(2rem, 6vw, 4rem);
+  line-height: 1.06;
+  letter-spacing: 0;
+}
+
+#text::before {
+  content: open-quote;
+  color: var(--coral);
+}
+
+#text::after {
+  content: close-quote;
+  color: var(--coral);
+}
+
+#author {
+  margin: 1.4rem 0 0;
+  color: var(--muted);
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.quote-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem;
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+}
+
+.action-link,
+.action-button {
+  min-height: 2.8rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 8px;
+  border: 0;
+  text-decoration: none;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    background 160ms ease;
+}
+
+.action-link {
+  width: 2.8rem;
+  color: var(--teal);
+  background: rgba(22, 124, 128, 0.12);
+}
+
+.action-button {
+  padding: 0 1.1rem;
+  color: #ffffff;
+  background: var(--coral);
+  box-shadow: 0 10px 22px rgba(216, 95, 73, 0.24);
+}
+
+.action-link:hover,
+.action-button:hover {
+  transform: translateY(-1px);
+}
+
+.action-link:focus-visible,
+.action-button:focus-visible {
+  outline: 3px solid rgba(214, 155, 45, 0.55);
+  outline-offset: 3px;
+}
+
+.twitter-mark {
+  width: 1.15rem;
+  height: 1.15rem;
+  display: block;
+  fill: currentColor;
+}
+
+@media (max-width: 34rem) {
+  .stage {
+    padding: 1rem;
+  }
+
+  .quote-actions {
+    align-items: stretch;
+  }
+
+  .action-button {
+    flex: 1;
+  }
+}
